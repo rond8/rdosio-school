@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RDosio School Toolkit</title>
+<meta name="description" content="Free student tools: base converter, regex tester, GWA calculator, Pomodoro timer, flashcards, citation formatter and more.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>try{const u=JSON.parse(localStorage.getItem('ui'));if(u&&u.s)document.documentElement.dataset.size=u.s;if(u&&u.h)document.documentElement.dataset.contrast='high'}catch(e){}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#17284b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>RDosio School Toolkit</h1>
+<div class="hb">
+<details class="disp" id="disp"><summary>Display</summary><div class="menu">
+<label>Text size<select id="uis"><option value="">Normal</option><option value="lg">Large</option><option value="xl">Extra large</option></select></label>
+<label class="chk"><input type="checkbox" id="uih"> High contrast</label>
+</div></details><button id="inst" hidden>Install app</button><button id="theme" aria-label="Toggle dark or light mode">Dark mode</button></div>
+</header>
+<p class="intro">Free tools for school work, grouped by course. Everything runs in your browser, and anything you save stays on this device. <span id="cnt" aria-live="polite"></span></p>
+<nav aria-label="Filter by course">
+<button data-f="all">All tools</button>
+<button data-f="fav">Pinned</button>
+<button data-f="gen">General Studies</button>
+<button data-f="cs">Computer Science / IT</button>
+<button data-f="math">Math &amp; Engineering</button>
+<button data-f="stat">Statistics</button>
+<button data-f="phy">Physics</button>
+<button data-f="chem">Chemistry</button>
+<button data-f="biz">Business &amp; Finance</button>
+<button data-f="wri">Writing &amp; Languages</button>
+<button data-f="nur">Nursing</button>
+<input id="srch" type="search" placeholder="Search tools (press /)" aria-label="Search tools" autocomplete="off">
+</nav>
+<div class="tb">
+<div id="recent" class="recent" hidden></div>
+<div class="tbr"><button id="exa">Expand all</button><button id="cla">Collapse all</button></div>
+</div>
+<main>
+
+<section class="card" data-c="cs" id="base">
+<h2>Base Converter</h2>
+<label>Binary (2)<input data-b="2" autocomplete="off"></label>
+<label>Octal (8)<input data-b="8" autocomplete="off"></label>
+<label>Decimal (10)<input data-b="10" autocomplete="off"></label>
+<label>Hexadecimal (16)<input data-b="16" autocomplete="off"></label>
+</section>
+
+<section class="card wide" data-c="cs">
+<h2>Big-O &amp; Time Complexity</h2>
+<div class="row">
+<label>Input size n<input id="bign" type="number" min="1" value="1000"></label>
+<label>Operations per second<input id="bips" type="number" min="1" value="1000000000"></label>
+</div>
+<div class="scroll"><table id="bigo"><thead><tr><th>Class</th><th>Typical example</th><th>Operations</th><th>Estimated time</th></tr></thead><tbody></tbody></table></div>
+<h3>Common algorithms</h3>
+<div class="scroll"><table>
+<thead><tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th></tr></thead>
+<tbody>
+<tr><td>Binary search</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>O(1)</td></tr>
+<tr><td>Linear search</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td></tr>
+<tr><td>Bubble sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td></tr>
+<tr><td>Merge sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td></tr>
+<tr><td>Quick sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td></tr>
+<tr><td>Heap sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td></tr>
+<tr><td>Hash table lookup</td><td>O(1)</td><td>O(1)</td><td>O(n)</td><td>O(n)</td></tr>
+<tr><td>BFS / DFS</td><td>O(V+E)</td><td>O(V+E)</td><td>O(V+E)</td><td>O(V)</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card" data-c="cs">
+<h2>Regex Tester</h2>
+<div class="row">
+<input id="rxp" aria-label="Pattern" placeholder="Pattern" value="[\w.]+@[\w.]+">
+<input id="rxf" aria-label="Flags" value="g" style="max-width:5rem">
+</div>
+<textarea id="rxt" rows="3" aria-label="Test text">Contact ann@example.com or bob@school.edu</textarea>
+<div id="rxo" class="out"></div>
+<div id="rxc" class="out"></div>
+</section>
+
+<section class="card" data-c="cs">
+<h2>Truth Table Generator</h2>
+<input id="ttx" aria-label="Boolean expression" value="A && (B || !C)">
+<p class="hint">Use &amp;&amp; || ! ^ ( ) or AND OR NOT XOR. Up to 6 variables.</p>
+<div id="tto" class="scroll"></div>
+</section>
+
+<section class="card" data-c="math" id="quad">
+<h2>Quadratic Equation Solver</h2>
+<div class="row">
+<label>a<input id="qa" type="number" step="any" value="1"></label>
+<label>b<input id="qb" type="number" step="any" value="-3"></label>
+<label>c<input id="qc" type="number" step="any" value="2"></label>
+</div>
+<div id="qo" class="out"></div>
+</section>
+
+<section class="card" data-c="math" id="mx">
+<h2>Matrix Calculator</h2>
+<div class="row">
+<select id="mxn" aria-label="Matrix size"><option value="2">2×2</option><option value="3">3×3</option></select>
+<select id="mxo" aria-label="Operation">
+<option value="add">A + B</option><option value="mul">A × B</option>
+<option value="detA">det(A)</option><option value="detB">det(B)</option>
+<option value="trA">Transpose of A</option><option value="trB">Transpose of B</option>
+</select>
+</div>
+<div class="row">
+<div><b>A</b><div class="mx" id="ma"></div></div>
+<div><b>B</b><div class="mx" id="mb"></div></div>
+</div>
+<div id="mxr" class="out"></div>
+</section>
+
+<section class="card" data-c="math">
+<h2>Unit Converter</h2>
+<div class="row">
+<select id="uc" aria-label="Category"></select>
+<input id="uv" type="number" step="any" value="1" aria-label="Value">
+</div>
+<div class="row">
+<select id="uf" aria-label="From unit"></select>
+<select id="ut" aria-label="To unit"></select>
+</div>
+<div id="ur" class="out"></div>
+<p class="hint">Data storage uses 1024-based units.</p>
+</section>
+
+<section class="card" data-c="gen" id="gwa">
+<h2>GWA / GPA Calculator</h2>
+<select id="gs" aria-label="Grading scale">
+<option value="ph">Philippine 1.00–5.00 (1.00 is highest)</option>
+<option value="us">GPA 0.00–4.00 (4.00 is highest)</option>
+</select>
+<div id="grows"></div>
+<div class="row"><button id="gadd">Add subject</button><button id="gclr">Clear all</button></div>
+<div id="gout" class="out"></div>
+<p class="hint">Saved automatically in this browser.</p>
+</section>
+
+<section class="card" data-c="gen" id="pm">
+<h2>Pomodoro Study Timer</h2>
+<div class="row">
+<button data-m="focus">Focus 25</button>
+<button data-m="short">Short break 5</button>
+<button data-m="long">Long break 15</button>
+</div>
+<div id="ptime" class="time">25:00</div>
+<div class="row"><button id="pgo" class="pri">Start</button><button id="prst">Reset</button></div>
+<p id="pcount" class="hint"></p>
+</section>
+
+<section class="card" data-c="gen" id="fcs">
+<h2>Flashcard Deck Maker</h2>
+<div class="row"><select id="fd" aria-label="Deck"></select><button id="fdd">Delete deck</button></div>
+<div class="row"><button id="fex">Export deck (CSV)</button><button id="fim">Import cards</button><input id="fif" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden></div>
+<div class="row"><input id="fn" placeholder="New deck name" aria-label="New deck name"><button id="fnd">Create deck</button></div>
+<button id="fc" class="fc"></button>
+<p id="fi" class="hint"></p>
+<div class="row"><button id="fpv">Previous</button><button id="fnx">Next</button><button id="fsh">Shuffle</button><button id="fdc">Delete card</button></div>
+<input id="fq" placeholder="Front (question)" aria-label="Front of card">
+<input id="fa" placeholder="Back (answer)" aria-label="Back of card" style="margin-top:.4rem">
+<div class="row"><button id="fadd" class="pri">Add card</button></div>
+</section>
+
+<section class="card wide" data-c="gen" id="cit">
+<h2>Citation Formatter</h2>
+<div class="row">
+<label>Style<select id="cs"><option value="apa">APA 7th</option><option value="mla">MLA 9th</option><option value="chi">Chicago (bibliography)</option></select></label>
+<label>Source type<select id="ct"><option value="book">Book</option><option value="journal">Journal article</option><option value="website">Website</option></select></label>
+</div>
+<label>Authors (one per line: Last, First Middle)<textarea id="ca" rows="3" placeholder="Dela Cruz, Juan A."></textarea></label>
+<div class="row">
+<label>Year<input id="cy"></label>
+<label>Title<input id="cti"></label>
+</div>
+<div class="row">
+<label data-for="journal website">Journal or website name<input id="cso"></label>
+<label data-for="book">Publisher<input id="cpu"></label>
+</div>
+<div class="row" data-for="journal">
+<label>Volume<input id="cv"></label>
+<label>Issue<input id="cis"></label>
+<label>Pages<input id="cpg" placeholder="45–67"></label>
+</div>
+<label>URL or DOI<input id="cu"></label>
+<div id="cout" class="out"></div>
+<div class="row"><button id="ccp">Copy citation</button><button id="cadd">Add to bibliography</button></div>
+</section>
+
+<section class="card wide" data-c="chem" id="pt">
+<h2>Molar Mass &amp; Periodic Table Lookup</h2>
+<label>Chemical formula<input id="mf" value="Ca(OH)2" placeholder="C6H12O6" autocomplete="off"></label>
+<div id="mo" class="out"></div>
+<label>Search common elements (name, symbol or atomic number)<input id="eq" autocomplete="off"></label>
+<div id="els" class="els"></div>
+</section>
+
+<section class="card" data-c="phy" id="ohm">
+<h2>Ohm's Law &amp; Circuit Calculator</h2>
+<div class="row">
+<label>Voltage (V)<input id="oV" type="number" step="any" value="12"></label>
+<label>Current (A)<input id="oI" type="number" step="any"></label>
+</div>
+<div class="row">
+<label>Resistance (Ω)<input id="oR" type="number" step="any" value="6"></label>
+<label>Power (W)<input id="oP" type="number" step="any"></label>
+</div>
+<div id="oo" class="out"></div>
+<label>Resistors in Ω, comma separated<input id="rs" value="100, 220, 330"></label>
+<div id="rso" class="out"></div>
+</section>
+
+<section class="card" data-c="stat" id="st">
+<h2>Descriptive Statistics</h2>
+<label>Numbers (separated by commas, spaces or new lines)<textarea id="stx" rows="3">12, 15, 15, 18, 22, 30</textarea></label>
+<div id="sto" class="out"></div>
+<p class="hint">Quartiles use linear interpolation.</p>
+</section>
+
+<section class="card" data-c="phy" id="ph">
+<h2>Kinematics &amp; Projectile Motion</h2>
+<h3>Constant acceleration</h3>
+<div class="row">
+<label>Initial velocity u (m/s)<input id="ku" type="number" step="any" value="0"></label>
+<label>Acceleration a (m/s²)<input id="ka" type="number" step="any" value="9.81"></label>
+<label>Time t (s)<input id="kt" type="number" step="any" value="3"></label>
+</div>
+<div id="ko" class="out"></div>
+<h3>Projectile launched from the ground</h3>
+<div class="row">
+<label>Speed (m/s)<input id="pv" type="number" step="any" value="20"></label>
+<label>Angle (degrees)<input id="pa" type="number" step="any" value="45"></label>
+<label>g (m/s²)<input id="pg" type="number" step="any" value="9.81"></label>
+</div>
+<div id="po" class="out"></div>
+</section>
+
+<section class="card" data-c="biz" id="fin">
+<h2>Compound Interest &amp; Loan Payment</h2>
+<h3>Compound interest</h3>
+<div class="row">
+<label>Principal<input id="fp" type="number" step="any" value="10000"></label>
+<label>Annual rate (%)<input id="fr" type="number" step="any" value="5"></label>
+</div>
+<div class="row">
+<label>Years<input id="fy" type="number" step="any" value="10"></label>
+<label>Compounds per year<input id="fcn" type="number" step="any" value="12"></label>
+</div>
+<div id="fo" class="out"></div>
+<h3>Loan payment</h3>
+<div class="row">
+<label>Loan amount<input id="la" type="number" step="any" value="100000"></label>
+<label>Annual rate (%)<input id="lr" type="number" step="any" value="8"></label>
+<label>Months<input id="lm" type="number" step="any" value="24"></label>
+</div>
+<div id="lo" class="out"></div>
+</section>
+
+<section class="card" data-c="wri" id="wr">
+<h2>Word Counter &amp; Readability</h2>
+<textarea id="wx" rows="5" aria-label="Your text" placeholder="Paste or type your text"></textarea>
+<div id="wo" class="out"></div>
+</section>
+
+<section class="card" data-c="cs" id="col">
+<h2>Color Converter</h2>
+<input type="color" id="cp" aria-label="Pick a color" value="#2563a8" style="width:100%;height:3rem;padding:.2rem">
+<label>HEX<input id="chx" autocomplete="off"></label>
+<label>RGB<input id="crg" autocomplete="off"></label>
+<label>HSL<input id="chs" autocomplete="off"></label>
+</section>
+
+<section class="card" data-c="cs" id="js">
+<h2>JSON Formatter</h2>
+<textarea id="jx" rows="5" aria-label="JSON input">{"name":"Ana","subjects":["Math","CS"]}</textarea>
+<div class="row"><button id="jf" class="pri">Format</button><button id="jm">Minify</button></div>
+<div id="jo" class="out"></div>
+</section>
+
+<section class="card" data-c="cs" id="enc">
+<h2>Base64 &amp; URL Encoder</h2>
+<textarea id="ex" rows="3" aria-label="Text to convert">Hello, Mabuhay!</textarea>
+<div class="row"><button data-e="b64e">Base64 encode</button><button data-e="b64d">Base64 decode</button><button data-e="ue">URL encode</button><button data-e="ud">URL decode</button></div>
+<div id="eo" class="out"></div>
+</section>
+
+<section class="card" data-c="math" id="nt">
+<h2>Prime Factors, GCD &amp; LCM</h2>
+<div class="row">
+<label>Number A<input id="na" type="number" min="1" step="1" value="84"></label>
+<label>Number B<input id="nb" type="number" min="1" step="1" value="36"></label>
+</div>
+<div id="no" class="out"></div>
+</section>
+
+<section class="card" data-c="gen" id="fg">
+<h2>Final Grade Needed</h2>
+<div class="row">
+<label>Current grade (%)<input id="fgc" type="number" step="any" value="82"></label>
+<label>Final exam weight (%)<input id="fgw" type="number" step="any" value="30"></label>
+<label>Target grade (%)<input id="fgt" type="number" step="any" value="90"></label>
+</div>
+<div id="fgo" class="out"></div>
+</section>
+
+<section class="card" data-c="biz" id="be">
+<h2>Break-even &amp; Margin</h2>
+<div class="row">
+<label>Fixed costs<input id="bf" type="number" step="any" value="50000"></label>
+<label>Price per unit<input id="bp" type="number" step="any" value="250"></label>
+<label>Variable cost per unit<input id="bv" type="number" step="any" value="150"></label>
+</div>
+<div id="beo" class="out"></div>
+</section>
+
+<section class="card" data-c="chem" id="sol">
+<h2>Molarity, Dilution &amp; pH</h2>
+<h3>Molarity (M = mol / L)</h3>
+<div class="row">
+<label>Moles of solute<input id="sn" type="number" step="any" value="0.5"></label>
+<label>Volume (L)<input id="sv" type="number" step="any" value="2"></label>
+</div>
+<div id="sm" class="out"></div>
+<h3>Dilution (M₁V₁ = M₂V₂)</h3>
+<div class="row">
+<label>M₁<input id="d1" type="number" step="any" value="12"></label>
+<label>V₁<input id="dv" type="number" step="any" value="25"></label>
+<label>M₂<input id="d2" type="number" step="any" value="3"></label>
+</div>
+<div id="dr" class="out"></div>
+<h3>pH</h3>
+<div class="row">
+<select id="phm" aria-label="Input type"><option value="h">I know [H⁺] in mol/L</option><option value="p">I know the pH</option></select>
+<input id="phv" type="number" step="any" value="0.001" aria-label="Value">
+</div>
+<div id="pho" class="out"></div>
+</section>
+
+<section class="card" data-c="chem" id="gas">
+<h2>Ideal Gas Law</h2>
+<div class="row">
+<label>Pressure P (atm)<input id="gp" type="number" step="any" value="1"></label>
+<label>Volume V (L)<input id="gv" type="number" step="any" value="22.4"></label>
+</div>
+<div class="row">
+<label>Moles n<input id="gn" type="number" step="any"></label>
+<label>Temperature T (K)<input id="gt" type="number" step="any" value="273.15"></label>
+</div>
+<div id="go" class="out"></div>
+</section>
+
+<section class="card" data-c="math" id="cal">
+<h2>Polynomial Calculus</h2>
+<label>f(x)<input id="cpf" value="3x^2 - 2x + 5" autocomplete="off"></label>
+<div class="row">
+<label>Evaluate at x<input id="cpx" type="number" step="any" value="2"></label>
+<label>Integrate from a<input id="cpa" type="number" step="any" value="0"></label>
+<label>to b<input id="cpb" type="number" step="any" value="3"></label>
+</div>
+<div id="cpo" class="out"></div>
+<p class="hint">Use whole-number powers of x, such as 4x^3 - x + 7.</p>
+</section>
+
+<section class="card" data-c="cs" id="nd">
+<h2>Number Systems Drill</h2>
+<p id="ndq" class="drillq"></p>
+<input id="nda" autocomplete="off" aria-label="Your answer">
+<div class="row"><button id="ndc" class="pri">Check</button><button id="ndn">New question</button><button id="ndr">Reset score</button></div>
+<div id="ndf" class="out"></div>
+<p id="nds" class="hint"></p>
+</section>
+
+<section class="card" data-c="gen" id="tk">
+<h2>Assignment Tracker</h2>
+<div class="row">
+<input id="tkn" placeholder="Task or subject" aria-label="Task or subject">
+<input id="tkd" type="date" aria-label="Due date">
+<button id="tka" class="pri">Add</button>
+</div>
+<div id="tkl"></div>
+</section>
+
+<section class="card" data-c="gen" id="qz">
+<h2>Deck Quiz</h2>
+<div class="row"><select id="qzd" aria-label="Deck to quiz"></select><button id="qzs" class="pri">Start quiz</button></div>
+<div id="qzq" class="out"></div>
+<div id="qzo" class="qopts"></div>
+<p id="qzp" class="hint">Uses the decks you made in Flashcard Deck Maker.</p>
+</section>
+
+<section class="card wide" data-c="gen" id="plan">
+<h2>Weekly Timetable</h2>
+<div class="row"><button id="plp" class="pri">Print timetable</button><button id="plc">Clear</button></div>
+<div id="plg"></div>
+<p class="hint">Type classes and study blocks into any cell. It saves automatically on this device.</p>
+</section>
+
+<section class="card" data-c="math" id="lin">
+<h2>Linear Systems &amp; Matrix Inverse</h2>
+<select id="lsn" aria-label="Number of equations"><option value="2">2 equations</option><option value="3">3 equations</option></select>
+<div class="lg" id="lsg"></div>
+<p class="hint">Each row is one equation: the coefficients of x, y and z, then the constant on the right.</p>
+<div id="lso" class="out"></div>
+</section>
+
+<section class="card wide" data-c="math" id="trig">
+<h2>Trigonometry &amp; Unit Circle</h2>
+<div class="row">
+<label>Angle<input id="trv" type="number" step="any" value="30"></label>
+<label>Unit<select id="tru"><option value="d">Degrees</option><option value="r">Radians</option></select></label>
+</div>
+<div id="tro" class="out"></div>
+<h3>Exact values</h3>
+<div class="scroll"><table id="trt"><thead><tr><th>Degrees</th><th>Radians</th><th>sin</th><th>cos</th><th>tan</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="card wide" data-c="phy" id="fsheet">
+<h2>Physics Formula Sheet</h2>
+<div class="fs">
+<div class="g"><h3>Kinematics</h3><dl>
+<dt>Final velocity</dt><dd>v = u + at</dd>
+<dt>Displacement</dt><dd>s = ut + ½at²</dd>
+<dt>Velocity and distance</dt><dd>v² = u² + 2as</dd>
+<dt>Average velocity</dt><dd>s = ½(u + v)t</dd></dl></div>
+<div class="g"><h3>Forces</h3><dl>
+<dt>Newton's second law</dt><dd>F = ma</dd>
+<dt>Weight</dt><dd>W = mg</dd>
+<dt>Friction</dt><dd>f = μN</dd>
+<dt>Spring force</dt><dd>F = −kx</dd></dl></div>
+<div class="g"><h3>Work and energy</h3><dl>
+<dt>Work</dt><dd>W = Fd cos θ</dd>
+<dt>Kinetic energy</dt><dd>KE = ½mv²</dd>
+<dt>Gravitational potential energy</dt><dd>PE = mgh</dd>
+<dt>Power</dt><dd>P = W / t</dd></dl></div>
+<div class="g"><h3>Momentum</h3><dl>
+<dt>Momentum</dt><dd>p = mv</dd>
+<dt>Impulse</dt><dd>J = FΔt = Δp</dd></dl></div>
+<div class="g"><h3>Circular motion and gravity</h3><dl>
+<dt>Centripetal acceleration</dt><dd>a = v² / r</dd>
+<dt>Universal gravitation</dt><dd>F = Gm₁m₂ / r²</dd>
+<dt>Pendulum period</dt><dd>T = 2π√(L / g)</dd>
+<dt>Spring period</dt><dd>T = 2π√(m / k)</dd></dl></div>
+<div class="g"><h3>Waves</h3><dl>
+<dt>Wave speed</dt><dd>v = fλ</dd>
+<dt>Frequency and period</dt><dd>f = 1 / T</dd></dl></div>
+<div class="g"><h3>Electricity</h3><dl>
+<dt>Ohm's law</dt><dd>V = IR</dd>
+<dt>Electric power</dt><dd>P = VI</dd>
+<dt>Resistors in series</dt><dd>R = R₁ + R₂ + …</dd>
+<dt>Resistors in parallel</dt><dd>1/R = 1/R₁ + 1/R₂ + …</dd>
+<dt>Coulomb's law</dt><dd>F = kq₁q₂ / r²</dd></dl></div>
+<div class="g"><h3>Heat and gases</h3><dl>
+<dt>Heat transfer</dt><dd>Q = mcΔT</dd>
+<dt>Ideal gas law</dt><dd>PV = nRT</dd></dl></div>
+<div class="g"><h3>Constants</h3><dl>
+<dt>Gravity on Earth, g</dt><dd>9.81 m/s²</dd>
+<dt>Gravitational constant, G</dt><dd>6.674×10⁻¹¹ N·m²/kg²</dd>
+<dt>Speed of light, c</dt><dd>2.998×10⁸ m/s</dd>
+<dt>Planck constant, h</dt><dd>6.626×10⁻³⁴ J·s</dd>
+<dt>Elementary charge, e</dt><dd>1.602×10⁻¹⁹ C</dd>
+<dt>Coulomb constant, k</dt><dd>8.988×10⁹ N·m²/C²</dd>
+<dt>Avogadro constant, Nₐ</dt><dd>6.022×10²³ /mol</dd>
+<dt>Gas constant, R</dt><dd>8.314 J/(mol·K)</dd></dl></div>
+</div>
+</section>
+
+<section class="card" data-c="nur" id="nsdose">
+<h2>Dosage Calculator</h2>
+<h3>Tablets or liquid to give</h3>
+<div class="row">
+<label>Ordered dose<input id="nsd1" type="number" step="any" value="500"></label>
+<label>Dose on hand<input id="nsd2" type="number" step="any" value="250"></label>
+<label>Quantity it comes in<input id="nsd3" type="number" step="any" value="1"></label>
+</div>
+<div id="nsdo" class="out"></div>
+<p class="hint">Ordered ÷ on hand × quantity. Use the same dose units for both (convert mg and mcg first). For a liquid, the quantity is its volume, such as 5 mL.</p>
+<h3>Weight-based dose</h3>
+<div class="row">
+<label>Ordered dose (mg/kg)<input id="nsw1" type="number" step="any" value="10"></label>
+<label>Weight (kg)<input id="nsw2" type="number" step="any" value="20"></label>
+<label>Concentration (mg/mL, optional)<input id="nsw3" type="number" step="any"></label>
+</div>
+<div id="nswo" class="out"></div>
+<p class="hint">Study tool only. Verify every dose against the order, your facility's policy and a pharmacist.</p>
+</section>
+
+<section class="card" data-c="nur" id="nsiv">
+<h2>IV Drip Rate</h2>
+<div class="row">
+<label>Volume (mL)<input id="nsvv" type="number" step="any" value="1000"></label>
+<label>Hours<input id="nsvh" type="number" step="any" value="8"></label>
+<label>Minutes<input id="nsvm" type="number" step="any" value="0"></label>
+</div>
+<label>Drop factor (gtt/mL)<select id="nsvf"><option value="10">10 (macrodrip)</option><option value="15">15 (macrodrip)</option><option value="20">20 (macrodrip)</option><option value="60">60 (microdrip)</option></select></label>
+<div id="nsvo" class="out"></div>
+<p class="hint">Study tool only. Check the tubing's drop factor and your facility's policy. Pump rates are in mL/hr.</p>
+</section>
+
+<section class="card" data-c="nur" id="nsbmi">
+<h2>BMI &amp; Body Surface Area</h2>
+<select id="nsbu" aria-label="Units"><option value="m">Metric (cm, kg)</option><option value="i">US units (inches, lb)</option></select>
+<div class="row">
+<label>Height<input id="nsbh" type="number" step="any" value="165"></label>
+<label>Weight<input id="nsbw" type="number" step="any" value="60"></label>
+</div>
+<div id="nsbo" class="out"></div>
+<p class="hint">Adult BMI categories (WHO). They do not apply to children.</p>
+</section>
+
+<section class="card" data-c="nur" id="nsvit">
+<h2>Vital Signs Reference &amp; MAP</h2>
+<div class="scroll"><table>
+<thead><tr><th>Adult vital sign</th><th>Typical range</th></tr></thead>
+<tbody>
+<tr><td>Heart rate</td><td>60–100 beats/min</td></tr>
+<tr><td>Respiratory rate</td><td>12–20 breaths/min</td></tr>
+<tr><td>Blood pressure</td><td>Below 120/80 mmHg</td></tr>
+<tr><td>Temperature</td><td>36.1–37.2 °C (97.0–99.0 °F)</td></tr>
+<tr><td>Oxygen saturation</td><td>95–100%</td></tr>
+<tr><td>Mean arterial pressure</td><td>70–100 mmHg</td></tr>
+</tbody></table></div>
+<h3>Mean arterial pressure</h3>
+<div class="row">
+<label>Systolic<input id="nsms" type="number" step="any" value="118"></label>
+<label>Diastolic<input id="nsmd" type="number" step="any" value="76"></label>
+</div>
+<div id="nsmo" class="out"></div>
+<p class="hint">Ranges differ for children and some conditions, such as COPD. One reading does not diagnose.</p>
+</section>
+
+<section class="card" data-c="nur" id="nsgcs">
+<h2>Glasgow Coma Scale</h2>
+<label>Eye opening<select id="nsge"><option value="4">4 Spontaneous</option><option value="3">3 To voice</option><option value="2">2 To pain</option><option value="1">1 None</option></select></label>
+<label>Verbal response<select id="nsgv"><option value="5">5 Oriented</option><option value="4">4 Confused</option><option value="3">3 Inappropriate words</option><option value="2">2 Incomprehensible sounds</option><option value="1">1 None</option></select></label>
+<label>Motor response<select id="nsgm"><option value="6">6 Obeys commands</option><option value="5">5 Localizes pain</option><option value="4">4 Withdraws from pain</option><option value="3">3 Abnormal flexion</option><option value="2">2 Extension</option><option value="1">1 None</option></select></label>
+<div id="nsgo" class="out"></div>
+</section>
+
+<section class="card" data-c="nur" id="nsabg">
+<h2>ABG Interpreter</h2>
+<div class="row">
+<label>pH<input id="nsph" type="number" step="any" value="7.30"></label>
+<label>PaCO₂ (mmHg)<input id="nspc" type="number" step="any" value="55"></label>
+<label>HCO₃⁻ (mEq/L)<input id="nshc" type="number" step="any" value="24"></label>
+</div>
+<div id="nsao" class="out"></div>
+<p class="hint">Study aid. Interpret with the whole clinical picture, including oxygenation.</p>
+</section>
+
+<section class="card" data-c="nur" id="nsio">
+<h2>Intake &amp; Output Tracker</h2>
+<div class="row">
+<select id="nsit" aria-label="Type"><option value="i">Intake</option><option value="o">Output</option></select>
+<input id="nsin" placeholder="Oral, IV, urine" aria-label="Description">
+<input id="nsia" type="number" min="0" step="any" placeholder="mL" aria-label="Amount in mL">
+<button id="nsiadd" class="pri">Add</button>
+</div>
+<div id="nsil"></div>
+<div id="nsis" class="out"></div>
+<div class="row"><button id="nsic">Clear all</button></div>
+<p class="hint">Practice tool. Do not enter patient names or identifying details. Entries stay on this device.</p>
+</section>
+
+<section class="card" data-c="nur" id="nssbar">
+<h2>SBAR Handoff Builder</h2>
+<label>Situation<textarea id="nss1" rows="2" placeholder="What is happening now"></textarea></label>
+<label>Background<textarea id="nss2" rows="2" placeholder="Diagnosis, history, allergies, recent changes"></textarea></label>
+<label>Assessment<textarea id="nss3" rows="2" placeholder="Vital signs, findings, what you think the problem is"></textarea></label>
+<label>Recommendation<textarea id="nss4" rows="2" placeholder="What you need or suggest, and by when"></textarea></label>
+<div id="nsso" class="out"></div>
+<div class="row"><button id="nssc">Copy handoff</button></div>
+<p class="hint">Practice tool. Nothing here is saved. Do not include patient names or identifying details.</p>
+</section>
+
+<section class="card wide" data-c="nur" id="nslab">
+<h2>Common Lab Values</h2>
+<label>Filter by test name<input id="nslq" autocomplete="off" placeholder="Sodium, hemoglobin, INR"></label>
+<div class="scroll"><table><thead><tr><th>Test (adult)</th><th>Typical range</th></tr></thead><tbody id="nsll"></tbody></table></div>
+<p class="hint">Reference ranges vary by laboratory and population. Always use the range printed on your lab report.</p>
+</section>
+
+<section class="card wide" data-c="nur" id="nsab">
+<h2>Abbreviations &amp; Do Not Use List</h2>
+<label>Filter abbreviations<input id="nsaq" autocomplete="off" placeholder="PRN, NPO, BID"></label>
+<div class="scroll"><table><thead><tr><th>Abbreviation</th><th>Meaning</th></tr></thead><tbody id="nsal"></tbody></table></div>
+<h3>Do not use (Joint Commission)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Avoid</th><th>Write instead</th></tr></thead>
+<tbody>
+<tr><td>U or u</td><td>unit</td></tr>
+<tr><td>IU</td><td>international unit</td></tr>
+<tr><td>Q.D., QD, q.d., qd</td><td>daily</td></tr>
+<tr><td>Q.O.D., QOD, q.o.d., qod</td><td>every other day</td></tr>
+<tr><td>Trailing zero (5.0 mg)</td><td>5 mg</td></tr>
+<tr><td>No leading zero (.5 mg)</td><td>0.5 mg</td></tr>
+<tr><td>MS, MSO₄, MgSO₄</td><td>morphine sulfate or magnesium sulfate</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card" data-c="cs" id="tc">
+<h2>Two's Complement</h2>
+<label>Bit width<select id="tcb"><option>4</option><option selected>8</option><option>16</option><option>32</option></select></label>
+<label>Decimal number<input id="tcv" type="number" step="1" value="-42"></label>
+<div id="tco" class="out"></div>
+<label>Or read a binary pattern<input id="tcr" placeholder="11010110" autocomplete="off"></label>
+<div id="tcro" class="out"></div>
+</section>
+
+<section class="card wide" data-c="cs" id="srt">
+<h2>Sorting Algorithm Visualizer</h2>
+<div class="row">
+<label>Algorithm<select id="srta"><option value="bubble">Bubble sort</option><option value="selection">Selection sort</option><option value="insertion">Insertion sort</option><option value="merge">Merge sort</option><option value="quick">Quick sort</option></select></label>
+<label>Bars<input id="srtn" type="range" min="8" max="60" value="24"></label>
+<label>Speed<input id="srts" type="range" min="1" max="10" value="6"></label>
+<button id="srtg" class="pri">Sort</button>
+<button id="srtr">New array</button>
+</div>
+<div id="srtb" class="bars" role="img" aria-label="Bars being sorted"></div>
+<p id="srti" class="hint"></p>
+</section>
+
+<section class="card" data-c="cs" id="snet">
+<h2>Subnet (CIDR) Calculator</h2>
+<div class="row">
+<label>IPv4 address<input id="snip" value="192.168.10.37" autocomplete="off"></label>
+<label>Prefix length<input id="snpx" type="number" min="0" max="32" value="26"></label>
+</div>
+<div id="sno" class="out"></div>
+</section>
+
+<section class="card wide" data-c="math" id="plot">
+<h2>Function Plotter</h2>
+<div class="row">
+<label>y₁ = f(x)<input id="pf1" value="a*x^2 + b*x + c" autocomplete="off"></label>
+<label>y₂ = g(x) (optional)<input id="pf2" value="sin(x)" autocomplete="off"></label>
+</div>
+<div class="row">
+<label>x from<input id="pxa" type="number" step="any" value="-6"></label>
+<label>x to<input id="pxb" type="number" step="any" value="6"></label>
+</div>
+<div class="row">
+<label>a = <output id="pgav">1</output><input id="pga" type="range" min="-10" max="10" step="0.1" value="1"></label>
+<label>b = <output id="pgbv">-3</output><input id="pgb" type="range" min="-10" max="10" step="0.1" value="-3"></label>
+<label>c = <output id="pgcv">2</output><input id="pgc" type="range" min="-10" max="10" step="0.1" value="2"></label>
+</div>
+<canvas id="pcv" role="img" aria-label="Graph of the functions"></canvas>
+<p id="pe" class="hint"></p>
+<p class="hint">Use x, + − * / ^, parentheses, pi, e, and sin, cos, tan, asin, acos, atan, sqrt, abs, ln, log, exp. Write 2x or 2*x. The sliders set a, b and c, which you can use in either function.</p>
+</section>
+
+<section class="card" data-c="stat" id="reg">
+<h2>Linear Regression &amp; Correlation</h2>
+<label>Data points (one "x y" pair per line)<textarea id="rgd" rows="5">1, 2
+2, 4.1
+3, 5.9
+4, 8.2
+5, 9.8</textarea></label>
+<label>Predict y at x (optional)<input id="rgp" type="number" step="any" value="6"></label>
+<div id="rgo" class="out"></div>
+</section>
+
+<section class="card" data-c="stat" id="zsc">
+<h2>Z-Score &amp; Normal Distribution</h2>
+<div class="row">
+<label>Mean (μ)<input id="zsm" type="number" step="any" value="70"></label>
+<label>Standard deviation (σ)<input id="zss" type="number" step="any" value="10"></label>
+</div>
+<div class="row">
+<label>Value x<input id="zsx" type="number" step="any" value="85"></label>
+<label>Second value (optional)<input id="zsy" type="number" step="any" value="60"></label>
+</div>
+<div id="zso" class="out"></div>
+</section>
+
+<section class="card wide" data-c="chem" id="cbal">
+<h2>Chemical Equation Balancer</h2>
+<label>Equation<input id="cbi" value="C3H8 + O2 -> CO2 + H2O" autocomplete="off"></label>
+<div id="cbo" class="out"></div>
+<p class="hint">Use an arrow (-&gt;) and correct capitals (Co is cobalt, CO is carbon monoxide). Parentheses work. Charges and states are not supported.</p>
+</section>
+
+<section class="card wide" data-c="biz" id="dep">
+<h2>Depreciation Schedule</h2>
+<div class="row">
+<label>Cost<input id="dpc" type="number" step="any" value="10000"></label>
+<label>Salvage value<input id="dps" type="number" step="any" value="1000"></label>
+<label>Life (years)<input id="dpl" type="number" step="1" value="5"></label>
+<label>Method<select id="dpm"><option value="sl">Straight-line</option><option value="db">Double-declining balance</option></select></label>
+</div>
+<div id="dpo"></div>
+</section>
+
+<section class="card" data-c="wri" id="txt">
+<h2>Case Converter &amp; Word Frequency</h2>
+<textarea id="txi" rows="4" aria-label="Text">the quick brown fox jumps over the lazy dog. the dog sleeps all day.</textarea>
+<div class="row">
+<button data-t="upper">UPPER</button><button data-t="lower">lower</button><button data-t="title">Title Case</button><button data-t="sentence">Sentence case</button><button data-t="clean">Tidy spaces</button>
+</div>
+<div id="txo" class="out"></div>
+<div class="row"><button id="txc">Copy result</button></div>
+<div id="txf" class="out"></div>
+</section>
+
+<section class="card" data-c="gen" id="pcal">
+<h2>Percentage Calculator</h2>
+<h3>What is X% of Y?</h3>
+<div class="row"><label>X (%)<input id="pc1a" type="number" step="any" value="15"></label><label>Y<input id="pc1b" type="number" step="any" value="200"></label></div>
+<div id="pc1o" class="out"></div>
+<h3>X is what percent of Y?</h3>
+<div class="row"><label>X<input id="pc2a" type="number" step="any" value="50"></label><label>Y<input id="pc2b" type="number" step="any" value="200"></label></div>
+<div id="pc2o" class="out"></div>
+<h3>Percent change from X to Y</h3>
+<div class="row"><label>From X<input id="pc3a" type="number" step="any" value="80"></label><label>To Y<input id="pc3b" type="number" step="any" value="100"></label></div>
+<div id="pc3o" class="out"></div>
+</section>
+
+<section class="card" data-c="gen" id="dtc">
+<h2>Date Calculator</h2>
+<h3>Days between two dates</h3>
+<div class="row"><label>From<input id="dta" type="date"></label><label>To<input id="dtb" type="date"></label></div>
+<div id="dto" class="out"></div>
+<h3>Add or subtract days</h3>
+<div class="row"><label>Start date<input id="dtd" type="date"></label><label>Days (negative to go back)<input id="dtn" type="number" step="1" value="14"></label></div>
+<div id="dte" class="out"></div>
+</section>
+
+<section class="card" data-c="gen" id="sst">
+<h2>Study Streak</h2>
+<div id="sstb" class="sbars" role="img" aria-label="Focus sessions for the last 7 days"></div>
+<div id="ssto" class="out"></div>
+<div class="row"><button id="sstad">Log a session manually</button></div>
+<p class="hint">Finished Pomodoro focus sessions are counted automatically.</p>
+</section>
+
+<section class="card wide" data-c="gen" id="bib">
+<h2>Bibliography Builder</h2>
+<div id="bil"></div>
+<div class="row"><button id="bibc" class="pri">Copy all</button><button id="bibx">Clear list</button></div>
+<p class="hint">Build a citation in the Citation Formatter, then press Add to bibliography. The list is sorted A to Z and saved on this device.</p>
+</section>
+
+<section class="card" data-c="nur" id="nsrx">
+<h2>Drug Math Practice</h2>
+<p id="nsrq" class="drillq"></p>
+<input id="nsra" type="number" step="any" aria-label="Your answer">
+<div class="row"><button id="nsrc" class="pri">Check</button><button id="nsrn">New problem</button><button id="nsrr">Reset score</button></div>
+<div id="nsrf" class="out"></div>
+<p id="nsrs" class="hint"></p>
+<p class="hint">Practice with made-up orders only. Never use these numbers for real patients.</p>
+</section>
+
+<section class="card" data-c="math" id="ncal">
+<h2>Numeric Calculus</h2>
+<label>f(x)<input id="ncf" value="x^3 - 2x" autocomplete="off"></label>
+<div class="row">
+<label>At x =<input id="ncx" type="number" step="any" value="1"></label>
+<label>Integrate from<input id="nca" type="number" step="any" value="0"></label>
+<label>to<input id="ncb" type="number" step="any" value="2"></label>
+</div>
+<div id="nco" class="out"></div>
+<p class="hint">Numerical estimates: central differences for derivatives and Simpson's rule for the integral. Try sin(x)/x at x = 0 for a limit. Accuracy drops near sharp changes or where f is undefined.</p>
+</section>
+
+<section class="card wide" data-c="nur" id="nsped">
+<h2>Pediatric Vitals &amp; Fluids</h2>
+<div class="scroll"><table>
+<thead><tr><th>Age group</th><th>Heart rate, awake (beats/min)</th><th>Respiratory rate (breaths/min)</th><th>Low systolic BP (mmHg)</th></tr></thead>
+<tbody>
+<tr><td>Neonate (under 28 days)</td><td>100–205</td><td>30–53</td><td>Below 60</td></tr>
+<tr><td>Infant (1–12 months)</td><td>100–190</td><td>30–53</td><td>Below 70</td></tr>
+<tr><td>Toddler (1–2 years)</td><td>98–140</td><td>22–37</td><td>Below 70 + 2 × age</td></tr>
+<tr><td>Preschool (3–5 years)</td><td>80–120</td><td>20–28</td><td>Below 70 + 2 × age</td></tr>
+<tr><td>School age (6–11 years)</td><td>75–118</td><td>18–25</td><td>Below 70 + 2 × age, or below 90 from age 10</td></tr>
+<tr><td>Adolescent (12–15 years)</td><td>60–100</td><td>12–20</td><td>Below 90</td></tr>
+</tbody></table></div>
+<p class="hint">Based on AHA PALS tables. Published sources differ slightly, and a neonate's respiratory rate uses the infant (under 1 year) range. Rates rise with fever, pain and crying, and fall during sleep.</p>
+<h3>Look up an age</h3>
+<div class="row">
+<label>Age<input id="nspa" type="number" min="0" step="any" value="4"></label>
+<label>Unit<select id="nspu"><option value="d">Days</option><option value="m">Months</option><option value="y" selected>Years</option></select></label>
+</div>
+<div id="nspo" class="out"></div>
+<h3>Maintenance IV fluids (4-2-1 rule)</h3>
+<label>Weight (kg)<input id="nspw" type="number" min="0" step="any" value="18"></label>
+<div id="nspf" class="out"></div>
+<p class="hint">4 mL/kg/hr for the first 10 kg, 2 mL/kg/hr for the next 10 kg, then 1 mL/kg/hr. Study tool only. Large children are often capped at adult maintenance, so follow the order, your facility's policy and a pharmacist.</p>
+</section>
+
+<section class="card" data-c="math" id="uct">
+<h2>Unit Circle Trainer</h2>
+<p id="uctq" class="drillq"></p>
+<div id="ucto" class="qopts"></div>
+<p id="ucts" class="hint"></p>
+<div class="row"><button id="uctr">Reset score</button></div>
+</section>
+
+<section class="card" data-c="math" id="vec">
+<h2>Vectors &amp; Eigenvalues</h2>
+<h3>3D vectors</h3>
+<div class="row">
+<div><b>A</b><div class="lg" style="--n:3"><input id="vca1" type="number" step="any" value="1" aria-label="A x"><input id="vca2" type="number" step="any" value="2" aria-label="A y"><input id="vca3" type="number" step="any" value="3" aria-label="A z"></div></div>
+<div><b>B</b><div class="lg" style="--n:3"><input id="vcb1" type="number" step="any" value="4" aria-label="B x"><input id="vcb2" type="number" step="any" value="5" aria-label="B y"><input id="vcb3" type="number" step="any" value="6" aria-label="B z"></div></div>
+</div>
+<div id="veco" class="out"></div>
+<h3>Eigenvalues of a 2×2 matrix</h3>
+<div class="lg" style="--n:2"><input id="eia" type="number" step="any" value="2" aria-label="Row 1 column 1"><input id="eib" type="number" step="any" value="1" aria-label="Row 1 column 2"><input id="eic" type="number" step="any" value="1" aria-label="Row 2 column 1"><input id="eid" type="number" step="any" value="2" aria-label="Row 2 column 2"></div>
+<div id="eio" class="out"></div>
+</section>
+
+<section class="card" data-c="phy" id="ucd">
+<h2>Unit Conversion Drill</h2>
+<p id="ucdq" class="drillq"></p>
+<input id="ucda" type="number" step="any" aria-label="Your answer">
+<div class="row"><button id="ucdc" class="pri">Check</button><button id="ucdn">New problem</button><button id="ucdr">Reset score</button></div>
+<div id="ucdf" class="out"></div>
+<p id="ucds" class="hint"></p>
+</section>
+
+<section class="card wide" data-c="nur" id="adpie">
+<h2>Care Plan Template (ADPIE)</h2>
+<label>Assessment (subjective and objective data)<textarea id="adpa" rows="3"></textarea></label>
+<div class="row">
+<label>Nursing diagnosis: problem<input id="adpp" placeholder="Acute pain"></label>
+<label>related to<input id="adpr" placeholder="tissue injury"></label>
+<label>as evidenced by<input id="adpe" placeholder="pain rated 7/10, guarding"></label>
+</div>
+<label>Planning: goal or expected outcome (measurable, with a time frame)<textarea id="adpg" rows="2"></textarea></label>
+<div class="row">
+<label>Interventions (one per line)<textarea id="adpi" rows="4"></textarea></label>
+<label>Rationale (one per line, in the same order)<textarea id="adpt" rows="4"></textarea></label>
+</div>
+<label>Evaluation: was the goal met?<textarea id="adpv" rows="2"></textarea></label>
+<div class="row noprint"><button id="adpx" class="pri">Print</button><button id="adpc">Copy as text</button><button id="adpz">Clear</button></div>
+<p class="hint noprint">Practice template. Nothing here is saved, so keep your own notes if you need them. Do not enter patient names or identifying details.</p>
+</section>
+
+<section class="card" data-c="chem" id="ptd">
+<h2>Periodic Table Drill</h2>
+<p id="ptdq" class="drillq"></p>
+<div id="ptdo" class="qopts"></div>
+<p id="ptds" class="hint"></p>
+<div class="row"><button id="ptdr">Reset score</button></div>
+</section>
+
+<section class="card" data-c="stat" id="ttst">
+<h2>t-Test &amp; Confidence Interval</h2>
+<label>Sample data (numbers separated by commas, spaces or new lines)<textarea id="tsd" rows="3">5.1, 4.9, 5.6, 5.8, 6.0, 5.2, 5.5, 4.8</textarea></label>
+<div class="row">
+<label>Hypothesized mean (μ₀)<input id="tsm" type="number" step="any" value="5"></label>
+<label>Confidence level<select id="tsl"><option value="0.9">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select></label>
+</div>
+<div id="tso" class="out"></div>
+<p class="hint">One-sample t-test with a two-tailed p-value. It assumes the data are roughly normal, or that the sample is reasonably large.</p>
+</section>
+
+<section class="card" data-c="gen" id="wk">
+<h2>This Week's Deadlines</h2>
+<div id="wkl"></div>
+<p class="hint">Pulled from your Assignment Tracker. Unfinished tasks with a due date only.</p>
+</section>
+
+</main>
+<footer><a href="https://rdosio.shop">rdosio.shop</a>
+<div class="row"><button id="bkx">Export saved data</button><button id="bkm">Import saved data</button><input id="bki" type="file" accept=".json,application/json" hidden></div>
+<p id="bkn" class="hint" aria-live="polite">Your saved data lives only in this browser. Export a copy to back it up or move it to another device.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
